@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the site responsive on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Learning Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER SECTION ===== -->
+    <header>
+        <div class="header-content">
+            <h1>DSA Tracker </h1>
+            <p class="subtitle">Your personal roadmap to crack HOPE & placements</p>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="overall-progress">
+            <div class="progress-info">
+                <span>Overall Progress</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="progress-text">0 of 12 topics completed</p>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+
+        <!-- Filter Buttons -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTopics('all')">All</button>
+            <button class="filter-btn" onclick="filterTopics('pending')">Pending</button>
+            <button class="filter-btn" onclick="filterTopics('completed')">Completed</button>
+        </div>
+
+        <!-- ===== ARRAYS SECTION ===== -->
+        <section class="topic-section">
+            <h2 class="section-title"> Arrays</h2>
+            <div class="cards-grid" id="array-cards">
+
+                <!-- Card 1 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Array Basics</h3>
+                        <span class="badge easy">Easy</span>
+                    </div>
+                    <p>Declaration, indexing, traversal, insertion, deletion</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/array-data-structure-guide/" 
+                           target="_blank">Study on GFG 🔗</a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Two Pointer</h3>
+                        <span class="badge medium">Medium</span>
+                    </div>
+                    <p>Pair sum, reverse array, merge sorted arrays</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/array-data-structure-guide/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Sliding Window</h3>
+                        <span class="badge medium">Medium</span>
+                    </div>
+                    <p>Max sum subarray, smallest subarray with sum</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/array-data-structure-guide/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Sorting & Searching</h3>
+                        <span class="badge hard">Hard</span>
+                    </div>
+                    <p>Binary search, bubble sort, quick sort basics</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/array-data-structure-guide/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Prefix Sum</h3>
+                        <span class="badge medium">Medium</span>
+                    </div>
+                    <p>Range sum queries, subarray sum equals K</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/array-data-structure-guide/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Kadane's Algorithm</h3>
+                        <span class="badge hard">Hard</span>
+                    </div>
+                    <p>Maximum subarray sum, dynamic programming intro</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/array-data-structure-guide/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== STRINGS SECTION ===== -->
+        <section class="topic-section">
+            <h2 class="section-title"> Strings</h2>
+            <div class="cards-grid" id="string-cards">
+
+                <!-- Card 7 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>String Basics</h3>
+                        <span class="badge easy">Easy</span>
+                    </div>
+                    <p>Traversal, reverse, palindrome check, length</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/string-data-structure/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>String Methods</h3>
+                        <span class="badge easy">Easy</span>
+                    </div>
+                    <p>substring, indexOf, replace, split, join</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/string-data-structure/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Anagram & Frequency</h3>
+                        <span class="badge medium">Medium</span>
+                    </div>
+                    <p>Character count, anagram check, frequency map</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/string-data-structure/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Pattern Matching</h3>
+                        <span class="badge medium">Medium</span>
+                    </div>
+                    <p>Naive search, KMP algorithm basics</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/string-data-structure/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>Longest Substring</h3>
+                        <span class="badge hard">Hard</span>
+                    </div>
+                    <p>Longest without repeating chars, sliding window on strings</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/string-data-structure/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="card" data-status="pending">
+                    <div class="card-header">
+                        <h3>String + Array Mix</h3>
+                        <span class="badge hard">Hard</span>
+                    </div>
+                    <p>Group anagrams, word frequency counter</p>
+                    <div class="card-footer">
+                        <a href="https://www.geeksforgeeks.org/dsa/string-data-structure/" 
+                           target="_blank">Study on GFG </a>
+                        <label class="checkbox-label">
+                            Done
+                            <input type="checkbox" onchange="updateProgress(this)">
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>Built by <strong>Hari Selvam</strong> | HOPE Batch 2 Aspirant 🚀</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
